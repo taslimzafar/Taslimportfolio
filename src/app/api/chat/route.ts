@@ -1,4 +1,4 @@
-import { getVercelOidcToken } from "@vercel/oidc";
+import { getVercelOidcTokenSync } from "@vercel/oidc";
 import { projects } from "@/lib/portfolio";
 
 const profile = {
@@ -103,17 +103,19 @@ export async function POST(req: Request) {
   )
     return new Response(null, { status: 400 });
   const q = questions.at(-1);
-  const local = () => Response.json({ ...fallback(q), mode: "portfolio" });
-  if (!allowed(req)) return local();
+  const local = (reason: string) =>
+    Response.json({ ...fallback(q), mode: "portfolio" }, {
+      headers: { "X-Guide-Status": reason },
+    });
+  if (!allowed(req)) return local("limited");
+  let stage = "identity";
   try {
     const direct = process.env.OPENAI_API_KEY;
     const key =
       direct ||
       process.env.AI_GATEWAY_API_KEY ||
-      (process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN
-        ? await getVercelOidcToken()
-        : null);
-    if (!key) return local();
+      getVercelOidcTokenSync();
+    stage = "connection";
     const url = direct
       ? "https://api.openai.com/v1/chat/completions"
       : "https://ai-gateway.vercel.sh/v1/chat/completions";
@@ -127,7 +129,7 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         model: direct ? "gpt-4.1-mini" : "openai/gpt-4.1-mini",
-        max_completion_tokens: 260,
+        max_tokens: 260,
         temperature: 0.2,
         response_format: { type: "json_object" },
         messages: [
@@ -136,14 +138,15 @@ export async function POST(req: Request) {
         ],
       }),
     });
-    if (!response.ok) return local();
+    if (!response.ok) return local("provider-" + response.status);
+    stage = "format";
     const data = JSON.parse((await response.json()).choices[0].message.content);
     if (
       typeof data.text !== "string" ||
       !data.text.trim() ||
       data.text.length > 1500
     )
-      return local();
+      return local(stage);
     const target = ["about", "contact", ...facts.map((p) => p.id)].includes(
       data.target,
     )
@@ -151,6 +154,6 @@ export async function POST(req: Request) {
       : null;
     return Response.json({ text: data.text, target, mode: "ai" });
   } catch {
-    return local();
+    return local(stage);
   }
 }
