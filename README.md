@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MD Taslim’s portfolio
 
-## Getting Started
+A static Next.js portfolio. Node 22.14+ and npm are required for development. No account, environment file, API token, external model download or server function is required.
 
-First, run the development server:
+## Local use
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Stop the development process before using that port for the production preview.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm test
+npm run lint
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The build writes out/ for any origin-root static host. Vercel can use the Next.js preset. For a future domain cutover, set SITE_URL to the full HTTPS origin before rebuilding. The default canonical origin is https://taslimportfolio.vercel.app. This setting changes metadata only.
 
-## Learn More
+## Editing
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Update the project records in src/lib/portfolio.ts. The page and guide share them.
+- Update public résumé facts, topic aliases and answer rules in src/lib/guide.ts. Run the tests after editing.
+- The guide ranks matching terms by inverse document frequency, follows the most recent project, and compares projects. It does not generate new facts. Messages stay in browser memory until cleared or reloaded.
+- The contribution chart uses a dated snapshot in src/lib/activity.json from https://github-contributions-api.jogruber.de/v4/taslimzafar?y=last. Replace it with the latest 182 [date, count] pairs when refreshing the portfolio. The GitHub link shows current activity.
+- The résumé and external project links require connectivity. Images, styles, scripts and the guide are served with the site.
+- The original unused UI components and full-size assets are recoverable from Git history. The public folder contains optimized WebP versions.

@@ -1,6 +1,42 @@
 import Image from "next/image";
 import { projects } from "@/lib/portfolio";
-import { Guide, Portrait, Activity } from "./interactive";
+import { Guide, Portrait } from "./interactive";
+import activity from "@/lib/activity.json";
+function Activity() {
+  const count = activity.reduce((n, day) => n + Number(day[1]), 0);
+  return (
+    <>
+      <small>
+        {count} contributions · {activity[0][0]} – {activity.at(-1)?.[0]}
+      </small>
+      <svg
+        role="img"
+        aria-label="GitHub contribution snapshot over 26 weeks"
+        viewBox="0 0 312 84"
+      >
+        {activity.map(([date, n], i) => (
+          <rect
+            key={date}
+            width="10"
+            height="10"
+            rx="2"
+            x={Math.floor(i / 7) * 12}
+            y={(i % 7) * 12}
+            fill={
+              ["#e6e4d9", "#f5b49c", "#e57c59", "#c93416", "#82260d"][
+                Math.min(4, Number(n))
+              ]
+            }
+          >
+            <title>
+              {String(date) + " · " + n + " contributions"}
+            </title>
+          </rect>
+        ))}
+      </svg>
+    </>
+  );
+}
 function Leaf() {
   return (
     <div className="leaf">
@@ -27,6 +63,9 @@ function Leaf() {
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#top">
+        Skip to content
+      </a>
       <header>
         <a className="logo" href="#top" aria-label="MD Taslim home">
           <svg width="49" height="34" viewBox="0 0 49 34" aria-hidden="true">
@@ -48,7 +87,7 @@ export default function Home() {
           Résumé ↓
         </a>
       </header>
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="hero">
           <div className="copy">
             <small>

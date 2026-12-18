@@ -1,38 +1,42 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
+import { siteUrl } from "@/lib/site";
+
 import "./globals.css";
 export const metadata: Metadata = {
   title: "MD Taslim — Full-stack developer & applied AI",
   description:
     "Explore MD Taslim’s work in browser machine learning, crowdfunding and responsive web development.",
   verification: { google: "HoSogLRKyeKm49rn6z6HAumT6zhV4euFd0yxOm6ZruU" },
-  metadataBase: new URL("https://mdtaslim.com"),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "MD Taslim — Full-stack developer",
-    images: ["/portrait.png"],
+    images: ["/portrait.webp"],
     type: "website",
   },
-  twitter: { card: "summary", images: ["/portrait.png"] },
+  twitter: { card: "summary", images: ["/portrait.webp"] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
         {children}
-        <Analytics />
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-2ZKXXR7QD2"
-        ></Script>
-        <Script id="google-analytics">
-          {`window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-2ZKXXR7QD2');
-        `}
-        </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "MD Taslim",
+              url: siteUrl,
+              jobTitle: "Full-stack developer",
+              sameAs: [
+                "https://github.com/taslimzafar",
+                "https://www.linkedin.com/in/md-taslim-developer/",
+              ],
+            }),
+          }}
+        />
       </body>
     </html>
   );

@@ -1,19 +1,8 @@
 import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  images: {
-    
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
+const config: NextConfig = {
+  output: "export",
+  images: { unoptimized: true },
+  turbopack: { root: process.cwd() },
+  outputFileTracingRoot: process.cwd(),
 };
-
-export default nextConfig;
+export default config;

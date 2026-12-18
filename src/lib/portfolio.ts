@@ -12,13 +12,13 @@ export const projects = [
   ],
   [
     "Sahayak",
-    "full stack backend payments donations razorpay crowdfunding auth fundraising realtime database next express mongodb",
+    "fullstack backend payments donations razorpay crowdfunding auth fundraising realtime database next express mongodb",
     "Organizers need to collect donations and follow campaign progress in one place.",
-    "Sahayak connects authenticated campaign creation to Razorpay checkout and real-time tracking.",
+    "Sahayak uses NextAuth for sign-in, verifies Razorpay payment signatures and tracks donations in a live dashboard.",
     "Organizers can create a campaign, accept donations and see progress without switching tools.",
     "Next.js · Express · MongoDB · NextAuth · Razorpay",
     "newsahayakx",
-    "sahayak_hero.jpg",
+    "sahayak_hero.webp",
   ],
   [
     "RecipeFinder",
@@ -28,7 +28,7 @@ export const projects = [
     "Separate routes let visitors navigate between results and recipe details on mobile or desktop.",
     "React · React Router · Forkify API · Semantic UI",
     "RecipeFinder",
-    "recipe_hero.png",
+    "recipe_hero.webp",
     "https://newrecipi.netlify.app/",
   ],
   [
@@ -39,7 +39,7 @@ export const projects = [
     "Menu highlights adapt across phones, tablets and desktops.",
     "HTML5 · CSS3 · JavaScript · ScrollReveal.js",
     "Sushi-Restaurant",
-    "sushi_hero.png",
+    "sushi_hero.webp",
     "https://sushirestraunt.netlify.app/",
   ],
 ] as const;

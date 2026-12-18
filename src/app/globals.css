@@ -3,7 +3,7 @@
 }
 html {
   scroll-behavior: smooth;
-  --red: #ce3515;
+  --red: #bb3014;
   --ink: #191914;
   background: #f7f6ef;
   color: var(--ink);
@@ -19,8 +19,7 @@ header,
 nav,
 .actions,
 .bar,
-form,
-figcaption {
+form {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -141,25 +140,6 @@ figure {
   margin: 0;
   min-width: 0;
 }
-canvas {
-  width: 100%;
-  aspect-ratio: 1.05;
-  display: block;
-}
-figcaption {
-  justify-content: center;
-  gap: 14px;
-}
-figcaption small {
-  font-size: 10px;
-}
-#pause {
-  border: 1px solid #bbb;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  font-size: 13px;
-}
 main > section:not(.hero),
 footer {
   border-top: 1px solid #bab9b0;
@@ -189,6 +169,7 @@ details[open] summary:after {
 summary img,
 .leaf {
   width: 100%;
+  height: auto;
   aspect-ratio: 1.85;
   object-fit: cover;
   object-position: top;
@@ -345,8 +326,15 @@ form button {
   }
 }
 @media (max-width: 390px) {
-  nav a:nth-child(2) {
-    display: none;
+  nav {
+    gap: 9px;
+    font-size: 13px;
+  }
+  header {
+    gap: 6px;
+  }
+  .resume {
+    padding: 8px 6px;
   }
   .actions {
     font-size: 13px;
@@ -369,6 +357,7 @@ figure {
   transition: transform 0.45s;
 }
 .portrait {
+  height: auto;
   width: 100%;
   display: block;
   aspect-ratio: 0.94;
@@ -419,5 +408,114 @@ button:disabled {
 @media (prefers-reduced-motion: reduce) {
   figure:hover .seal {
     transform: translateZ(30px) rotate(-16deg);
+  }
+}
+.skip {
+  position: absolute;
+  left: 5%;
+  top: -100px;
+  background: white;
+  padding: 12px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 8px;
+}
+:focus-visible {
+  outline: 3px solid #a63518;
+  outline-offset: 4px;
+}
+main:focus {
+  outline: none;
+}
+.graph svg {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
+.graph small {
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+.bar {
+  gap: 10px;
+}
+.bar .clear {
+  margin-left: auto;
+  font-size: 14px;
+  text-decoration: underline;
+}
+#close {
+  width: 36px;
+  height: 38px;
+}
+dialog {
+  max-height: 94dvh;
+  font-weight: 400;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#log {
+  min-height: 68px;
+  overscroll-behavior: contain;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+input {
+  font-size: 16px;
+}
+#suggest button {
+  min-height: 40px;
+}
+#cards {
+  align-items: start;
+}
+details:target {
+  scroll-margin-top: 20px;
+}
+#talk b {
+  display: inline-block;
+  transition: transform 0.4s;
+}
+#talk:hover b {
+  transform: rotate(45deg);
+}
+@media (max-width: 365px) {
+  .logo svg {
+    width: 29px;
+  }
+  nav {
+    font-size: 12px;
+  }
+  .resume {
+    font-size: 12px;
+  }
+  .bar {
+    font-size: 14px;
+  }
+  .actions {
+    gap: 8px;
+  }
+}
+@media (max-height: 500px) {
+  #suggest {
+    display: none;
+  }
+  dialog {
+    padding: 10px;
+  }
+  form {
+    margin-top: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  #talk:hover b {
+    transform: none;
   }
 }

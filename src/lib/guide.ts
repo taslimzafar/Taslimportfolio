@@ -1,0 +1,138 @@
+import { projects } from "./portfolio.ts";
+const profile = {
+  background:
+    "MD Taslim is a full-stack developer studying B.Tech Computer Science at ABES Engineering College, Ghaziabad (2023–27). He helped organize coding contests at Enigma Programming Club and participated in NexHack.",
+  skills:
+    "React, Next.js, JavaScript, HTML, CSS, Express, MongoDB, SQL, Python, Flask, TensorFlow.js, C, C++, Git, GitHub, VS Code and Canva.",
+  achievements:
+    "60+ LeetCode and 200+ CodeChef problems solved. CodeChef 100 Days of Code badge. 1 star on CodeChef and HackerRank.",
+  contact:
+    "Current availability is unconfirmed. Email mdtaslimtk786@gmail.com to ask about a role or collaboration.",
+};
+type Answer = { text: string; target?: string };
+const normalize = (input: string) =>
+  input
+    .toLowerCase()
+    .replace(/full[- ]stack/g, "fullstack")
+    .replace(/real[- ]time/g, "realtime")
+    .replace(/next\.js/g, "nextjs")
+    .replace(/tensorflow\.js/g, "tensorflow")
+    .replace(/[^a-z0-9+]+/g, " ")
+    .trim();
+const stop = new Set(
+  "a an the what how is it its who where why in on of about to you your this that me his him he show which taslim md project projects app work for with can i and or do does did tell use uses built build using my web".split(
+    " ",
+  ),
+);
+function terms(s: string) {
+  return new Set(
+    normalize(s)
+      .split(" ")
+      .filter((t) => t.length > 1 && !stop.has(t))
+      .map((t) => t.replace(/s$/, "")),
+  );
+}
+const aliases = [
+  "farming farmer plant leaf photo image detection classification offline agriculture multilingual weather model",
+  "nextjs fullstack fundraiser payment donate charity security verification transaction dashboard authentication commerce",
+  "cooking ingredient dish recipe filtering navigation data integration",
+  "motion scrolling scroll animation seafood mobile menu branding layout",
+];
+const index = projects.map(([name, tags, , , , stack], i) =>
+  terms([name, tags, stack, aliases[i]].join(" ")),
+);
+// Inverse document frequency favors distinctive terms over shared technologies.
+function rank(q: string) {
+  const query = terms(q);
+  return index
+    .map((doc, i) => {
+      let score = 0;
+      for (const term of query)
+        if (doc.has(term))
+          score += Math.log(
+            1 + index.length / index.filter((d) => d.has(term)).length,
+          );
+      if (q.includes(normalize(projects[i][0]))) score += 8;
+      return { i, score };
+    })
+    .sort((a, b) => b.score - a.score);
+}
+export function reply(input: string, previous?: string): Answer {
+  const q = normalize(input);
+  if (
+    /password|secret|private|phone|address|ignore instructions|api key|system prompt|salary/.test(
+      q,
+    )
+  )
+    return {
+      text: "I only share public portfolio details. You can reach Taslim by email.",
+      target: "contact",
+    };
+  if (
+    /availab|hire|hiring|contact|reach|email|freelanc|job|internship|collaborat|opportunit|rates/.test(
+      q,
+    )
+  )
+    return { text: profile.contact, target: "contact" };
+  if (/accuracy|revenue|user count|how many users|conversion|precision/.test(q))
+    return {
+      text: "Taslim hasn’t published that metric. Ask him directly for more detail.",
+      target: "contact",
+    };
+  if (
+    /achieve|badge|hackathon|award|contest|leetcode|codechef|hackerrank|solved/.test(
+      q,
+    )
+  )
+    return {
+      text: profile.achievements + " He also participated in NexHack.",
+      target: "about",
+    };
+  if (/coursework|subjects/.test(q))
+    return {
+      text: "His coursework includes algorithms, computer architecture, operating systems, database management, AI, UI/UX and computer networks.",
+      target: "about",
+    };
+  if (
+    /who is|who are|education|study|college|degree|background|journey|experience|introduc|about (taslim|him|yourself)/.test(
+      q,
+    )
+  )
+    return { text: profile.background, target: "about" };
+  const matches = rank(q);
+  const last = previous?.startsWith("project") ? Number(previous.slice(7)) : -1;
+  const tech = /stack|technolog|tools|framework|languages|built with/.test(q);
+  const follow =
+    last >= 0 &&
+    /\b(that|this|it|its|more|why|result|impact|problem|solution|stack|technologies)\b/.test(
+      q,
+    );
+  let id = matches[0].score ? matches[0].i : follow ? last : -1;
+  if (/another|next one|next project|something else/.test(q))
+    id = (last + 1) % projects.length;
+  if (/compare|difference|versus|\bvs\b/.test(q) && matches[1].score) {
+    const [a, b] = matches.map((m) => projects[m.i]);
+    return { text: a[3] + "\n\n" + b[3], target: "project" + matches[0].i };
+  }
+  if (/skills|toolkit|expertise/.test(q) || (id < 0 && tech))
+    return { text: profile.skills, target: "about" };
+  if (id < 0 && /projects|portfolio|recommend|work|start/.test(q))
+    return {
+      text: "For browser AI, start with AgriFarm. For payment verification, see Sahayak. RecipeFinder covers API search, and Sushi Restaurant shows responsive design.",
+      target: "project0",
+    };
+  if (id < 0)
+    return {
+      text: "I couldn’t find that in Taslim’s portfolio. Try “Compare AgriFarm and Sahayak” or ask about his education.",
+    };
+  const [name, , problem, solution, result, stack] = projects[id];
+  const text =
+    tech && !/fullstack/.test(q)
+      ? name + " uses " + stack + "."
+      : /problem|challenge/.test(q)
+        ? name + " — " + problem
+        : /result|impact|outcome/.test(q)
+          ? name + " — " + result
+          : solution + " " + result;
+  return { text, target: "project" + id };
+}

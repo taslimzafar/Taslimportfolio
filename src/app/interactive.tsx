@@ -1,18 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { GitHubCalendar } from "react-github-calendar";
+import { reply } from "@/lib/guide";
 import { projects } from "@/lib/portfolio";
 
-export function Activity() {
-  return (
-    <GitHubCalendar
-      username="taslimzafar"
-      colorScheme="light"
-      theme={{ light: ["#ebe8dc", "#f7baa5", "#e98868", "#ce3515", "#802815"] }}
-    />
-  );
-}
 export function Portrait() {
   return (
     <figure
@@ -34,11 +25,11 @@ export function Portrait() {
     >
       <Image
         className="portrait"
-        src="/portrait.png"
-        width={1254}
-        height={1254}
+        src="/portrait.webp"
+        width={1100}
+        height={1100}
         sizes="(max-width:760px) 80vw, 40vw"
-        priority
+        preload
         alt="MD Taslim"
       />
       <svg className="seal" viewBox="0 0 120 120" aria-hidden="true">
@@ -61,7 +52,7 @@ export function Portrait() {
   );
 }
 type Message = {
-  mode: "ai" | "portfolio" | "visitor" | "error";
+  mode: "guide" | "visitor";
   text: string;
   target?: string;
 };
@@ -70,41 +61,19 @@ export function Guide() {
     input = useRef<HTMLInputElement>(null),
     log = useRef<HTMLDivElement>(null);
   const [history, setHistory] = useState<Message[]>([]);
-  const [busy, setBusy] = useState(false);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
-    if (!busy && dialog.current?.open) input.current?.focus();
-  }, [busy, history]);
-  async function ask(q: string) {
-    if (busy || !q.trim()) return;
-    const questions = [
-      ...history.filter((m) => m.mode === "visitor").map((m) => m.text),
-      q,
-    ].slice(-4);
-    setHistory((h) => [...h, { mode: "visitor", text: q }]);
-    setBusy(true);
+    if (dialog.current?.open) input.current?.focus();
+  }, [history]);
+  function ask(q: string) {
+    if (!q.trim()) return;
+    const answer = reply(q, history.at(-1)?.target);
+    setHistory((h) => [
+      ...h.slice(-38),
+      { mode: "visitor", text: q },
+      { mode: "guide", ...answer },
+    ]);
     if (input.current) input.current.value = "";
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ questions }),
-        signal: AbortSignal.timeout(18000),
-      });
-      if (!response.ok) throw Error();
-      const reply: Message = await response.json();
-      setHistory((h) => [...h, reply]);
-    } catch {
-      setHistory((h) => [
-        ...h,
-        {
-          mode: "error",
-          text: "The guide couldn’t connect. Please try again or browse the case studies.",
-        },
-      ]);
-    } finally {
-      setBusy(false);
-    }
   }
   return (
     <>
@@ -120,6 +89,9 @@ export function Guide() {
       <dialog ref={dialog} aria-labelledby="guide">
         <div className="bar">
           <strong id="guide">✳　Taslim’s AI guide</strong>
+          <button className="clear" onClick={() => setHistory([])}>
+            Clear
+          </button>
           <button
             id="close"
             aria-label="Close guide"
@@ -130,16 +102,11 @@ export function Guide() {
         </div>
         <div ref={log} id="log" role="log" aria-live="polite">
           <p>
-            I’m Taslim’s AI representative. Ask about his résumé or projects. Up
-            to four recent questions may be sent to the AI provider. Please
-            leave out personal details.
+            I’m Taslim’s local AI guide. I search his résumé and projects in
+            your browser. Your questions stay on this device.
           </p>
           {history.map(({ text, mode, target }, i) => (
             <p key={i} className={mode === "visitor" ? "mine" : ""}>
-              {mode === "portfolio" && (
-                <small>Portfolio search · AI unavailable</small>
-              )}
-              {mode === "ai" && <small>AI response</small>}
               {text}
               {target && (
                 <a
@@ -149,6 +116,9 @@ export function Guide() {
                     const el = document.getElementById(target);
                     if (el instanceof HTMLDetailsElement) el.open = true;
                     el?.scrollIntoView();
+                    el?.querySelector<HTMLElement>("summary,a")?.focus({
+                      preventScroll: true,
+                    });
                   }}
                 >
                   {target === "about"
@@ -162,11 +132,16 @@ export function Guide() {
               )}
             </p>
           ))}
-          {busy && <p>Checking Taslim’s work…</p>}
         </div>
         <div id="suggest">
-          {["AI work", "Payments", "Skills", "Availability"].map((t) => (
-            <button key={t} disabled={busy} onClick={() => ask(t)}>
+          {[
+            "AI work",
+            "Payments",
+            "Skills",
+            "Availability",
+            "Another project",
+          ].map((t) => (
+            <button key={t} onClick={() => ask(t)}>
               {t}
             </button>
           ))}
@@ -179,14 +154,14 @@ export function Guide() {
         >
           <input
             ref={input}
+            autoComplete="off"
+            spellCheck={false}
             required
             maxLength={300}
             aria-label="Your question"
             placeholder="Ask about Taslim’s work…"
           />
-          <button disabled={busy} aria-label="Send question">
-            ↑
-          </button>
+          <button aria-label="Send question">↑</button>
         </form>
       </dialog>
     </>
