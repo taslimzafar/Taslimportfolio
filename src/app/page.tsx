@@ -1,28 +1,163 @@
-"use client"
-import ContactPage from "@/components/pages/ContactPage";
-import ExperiencePage from "@/components/pages/Experience";
-import GitHubCalender from "@/components/pages/GitHubCalender";
-import HeroSection from "@/components/pages/hero";
-import ProjetPage from "@/components/pages/projects";
-// import ProofOfWork from "@/components/pages/ProofOfWork";
-import SkillsSection from "@/components/pages/SkillSection";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
-import AchievementsPage from "@/components/pages/Achievements";
-// import Snowfall from 'react-snowfall';
-
+import Image from "next/image";
+import { projects } from "@/lib/portfolio";
+import { Guide, Portrait, Activity } from "./interactive";
+function Leaf() {
+  return (
+    <div className="leaf">
+      <svg viewBox="0 0 560 300" aria-hidden="true">
+        <g
+          fill="none"
+          stroke="currentColor"
+          transform="translate(280 150) rotate(38)"
+        >
+          {Array.from({ length: 25 }, (_, i) => (
+            <path
+              key={i}
+              d={`M0 -123 Q${i * 6} 0 0 123 Q-${i * 6} 0 0 -123Z`}
+            />
+          ))}
+        </g>
+        <text x="24" y="270" fontSize="22" fill="currentColor">
+          AgriFarm
+        </text>
+      </svg>
+    </div>
+  );
+}
 export default function Home() {
   return (
-    <div id="/" className="flex flex-col items-center max-w-4xl mx-auto">
-      <ScrollProgress className="top-0 " />
-      {/* <Snowfall color="white"/> */}
-      <HeroSection />
-      <SkillsSection />
-      <ExperiencePage />
-      <GitHubCalender />
-      <ProjetPage />
-      <AchievementsPage />
-      {/* <ProofOfWork /> */}
-      <ContactPage />
-    </div>
+    <>
+      <header>
+        <a className="logo" href="#top" aria-label="MD Taslim home">
+          <svg width="49" height="34" viewBox="0 0 49 34" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0 31 8 3h7l3 13L28 3h21l-2 7h-7l-6 21h-8l6-21-16 20-4-13-4 14Z"
+            />
+          </svg>
+        </a>
+        <nav>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a
+          className="resume"
+          href="https://drive.google.com/uc?export=download&amp;id=1DQ8i00qHOc0eTo3d591cN4ioKoJkVEQU"
+        >
+          Résumé ↓
+        </a>
+      </header>
+      <main id="top">
+        <section className="hero">
+          <div className="copy">
+            <small>
+              <i></i> Full-stack developer
+            </small>
+            <h1>
+              MD Taslim<span>.</span>
+            </h1>
+            <p>
+              I build web apps that bring complex tools to more people, from
+              crop disease detection in a browser to real-time fundraising.
+            </p>
+            <div className="actions">
+              <Guide />
+              <a href="#work">Explore work ↓</a>
+            </div>
+          </div>
+          <Portrait />
+        </section>
+        <section id="work">
+          <small>01 / Portfolio</small>
+          <h2>Selected work</h2>
+          <div id="cards">
+            {projects.map(
+              (
+                [name, , problem, solution, result, stack, repo, img, demo],
+                i,
+              ) => (
+                <details key={repo} id={"project" + i}>
+                  <summary>
+                    {img ? (
+                      <Image src={"/" + img} width={860} height={465} alt="" />
+                    ) : (
+                      <Leaf />
+                    )}
+                    {name}
+                  </summary>
+                  <p>
+                    <strong>Problem</strong> {problem}
+                  </p>
+                  <p>{solution}</p>
+                  <p>
+                    <strong>Result</strong> {result}
+                  </p>
+                  <p>{stack}</p>
+                  <a href={"https://github.com/taslimzafar/" + repo}>
+                    Source ↗
+                  </a>
+                  {demo && (
+                    <>
+                      　　 <a href={demo}>Live site ↗</a>
+                    </>
+                  )}
+                </details>
+              ),
+            )}
+          </div>
+        </section>
+        <section id="about">
+          <small>02 / Background</small>
+          <h2>About me</h2>
+          <div className="bio">
+            <div>
+              <h3>Computer science, 2023–27</h3>
+              <p>
+                I’m studying for a B.Tech at ABES Engineering College in
+                Ghaziabad. At Enigma Programming Club, I’ve helped organize
+                coding contests and worked through algorithms with peers. I also
+                participated in NexHack.
+              </p>
+              <h3>Beyond the classroom</h3>
+              <p>
+                60+ LeetCode problems · 200+ CodeChef problems · 100 Days of
+                Code badge · 1★ on CodeChef and HackerRank
+              </p>
+            </div>
+            <div>
+              <h3>My toolkit</h3>
+              <p>
+                React, Next.js, JavaScript, HTML and CSS for interfaces.
+                Express, MongoDB and SQL for data and APIs. Python, Flask and
+                TensorFlow.js for applied AI.
+              </p>
+              <p>I also work with C, C++, Git, GitHub, VS Code and Canva.</p>
+              <a href="https://github.com/taslimzafar">GitHub activity ↗</a>
+              <div className="graph">
+                <Activity />
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer id="contact">
+          <small>03 / Contact</small>
+          <h2>
+            Let’s talk<span>.</span>
+          </h2>
+          <a href="mailto:mdtaslimtk786@gmail.com">mdtaslimtk786@gmail.com ↗</a>
+          <p>
+            <a href="https://github.com/taslimzafar">GitHub ↗</a>　
+            <a href="https://www.linkedin.com/in/md-taslim-developer/">
+              LinkedIn ↗
+            </a>
+            　
+            <a href="https://drive.google.com/file/d/1DQ8i00qHOc0eTo3d591cN4ioKoJkVEQU/view?usp=sharing">
+              View résumé ↗
+            </a>
+          </p>
+        </footer>
+      </main>
+    </>
   );
 }
