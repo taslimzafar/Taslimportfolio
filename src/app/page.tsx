@@ -97,8 +97,7 @@ export default function Home() {
               MD Taslim<span>.</span>
             </h1>
             <p>
-              I build web apps that bring complex tools to more people, from
-              crop disease detection in a browser to real-time fundraising.
+              I build AI tools that help teams trace answers back to their documents and growers spot crop disease from a leaf photo.
             </p>
             <div className="actions">
               <Guide />
@@ -168,8 +167,7 @@ export default function Home() {
               <h3>My toolkit</h3>
               <p>
                 React, Next.js, JavaScript, HTML and CSS for interfaces.
-                Express, MongoDB and SQL for data and APIs. Python, Flask and
-                TensorFlow.js for applied AI.
+                Express, MongoDB and SQL for data and APIs. Python, FastAPI, LangGraph, Flask and TensorFlow.js for applied AI.
               </p>
               <p>I also work with C, C++, Git, GitHub, VS Code and Canva.</p>
               <a href="https://github.com/taslimzafar">GitHub activity ↗</a>

@@ -3,7 +3,7 @@ const profile = {
   background:
     "MD Taslim is a full-stack developer studying B.Tech Computer Science at ABES Engineering College, Ghaziabad (2023–27). He helped organize coding contests at Enigma Programming Club and participated in NexHack.",
   skills:
-    "React, Next.js, JavaScript, HTML, CSS, Express, MongoDB, SQL, Python, Flask, TensorFlow.js, C, C++, Git, GitHub, VS Code and Canva.",
+    "React, Next.js, JavaScript, HTML, CSS, Express, MongoDB, SQL, Python, Flask, FastAPI, LangGraph, PostgreSQL, pgvector, TensorFlow.js, C, C++, Git, GitHub, VS Code and Canva.",
   achievements:
     "60+ LeetCode and 200+ CodeChef problems solved. CodeChef 100 Days of Code badge. 1 star on CodeChef and HackerRank.",
   contact:
@@ -34,7 +34,7 @@ function terms(s: string) {
 }
 const aliases = [
   "farming farmer plant leaf photo image detection classification offline agriculture multilingual weather model",
-  "nextjs fullstack fundraiser payment donate charity security verification transaction dashboard authentication commerce",
+  "nextjs fullstack security teams workspace authentication semantic hybrid embeddings sources evidence passage chat approvals tools",
   "cooking ingredient dish recipe filtering navigation data integration",
   "motion scrolling scroll animation seafood mobile menu branding layout",
 ];
@@ -99,6 +99,8 @@ export function reply(input: string, previous?: string): Answer {
     )
   )
     return { text: profile.background, target: "about" };
+  if (/^(ai work|ai projects|artificial intelligence projects)$/.test(q))
+    return {text: "Enterprise AI Assistant finds answers in team documents and cites the sources. AgriFarm checks leaf photos for signs of disease in the browser.",target:"project1"};
   const matches = rank(q);
   const last = previous?.startsWith("project") ? Number(previous.slice(7)) : -1;
   const tech = /stack|technolog|tools|framework|languages|built with/.test(q);
@@ -118,12 +120,12 @@ export function reply(input: string, previous?: string): Answer {
     return { text: profile.skills, target: "about" };
   if (id < 0 && /projects|portfolio|recommend|work|start/.test(q))
     return {
-      text: "For browser AI, start with AgriFarm. For payment verification, see Sahayak. RecipeFinder covers API search, and Sushi Restaurant shows responsive design.",
+      text: "For browser AI, start with AgriFarm. For document search with citations, see Enterprise AI Assistant. RecipeFinder covers API search, and Sushi Restaurant shows responsive design.",
       target: "project0",
     };
   if (id < 0)
     return {
-      text: "I couldn’t find that in Taslim’s portfolio. Try “Compare AgriFarm and Sahayak” or ask about his education.",
+      text: "I couldn’t find that in Taslim’s portfolio. Try “Compare AgriFarm and Enterprise AI Assistant” or ask about his education.",
     };
   const [name, , problem, solution, result, stack] = projects[id];
   const text =

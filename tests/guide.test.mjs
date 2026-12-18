@@ -3,7 +3,10 @@ import test from "node:test";
 import { reply } from "../src/lib/guide.ts";
 for (const [q, expected] of [
   ["Which project uses ML in a browser?", "project0"],
-  ["payments", "project1"],
+  ["Enterprise AI", "project1"],
+  ["RAG with citations", "project1"],
+  ["document search", "project1"],
+  ["LangGraph", "project1"],
   ["I want API search", "project2"],
   ["mobile animations", "project3"],
   ["who is Taslim?", "about"],
@@ -17,12 +20,12 @@ for (const [q, expected] of [
 ])
   test(q, () => assert.equal(reply(q).target, expected));
 test("context", () => {
-  assert.match(reply("What stack did it use?", "project1").text, /MongoDB/);
+  assert.match(reply("What stack did it use?", "project1").text, /FastAPI/);
   assert.equal(reply("another project", "project1").target, "project2");
 });
 test("compare", () => {
-  const r = reply("Compare Sahayak and AgriFarm");
-  assert.match(r.text, /Sahayak/);
+  const r = reply("Compare Enterprise AI Assistant and AgriFarm");
+  assert.match(r.text, /Enterprise AI Assistant/);
   assert.match(r.text, /AgriFarm/);
 });
 test("stack stays with selected project",()=>assert.match(reply("What is its stack?","project0").text,/TensorFlow/));

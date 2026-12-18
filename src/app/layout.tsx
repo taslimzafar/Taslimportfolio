@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "MD Taslim — Full-stack developer & applied AI",
   description:
-    "Explore MD Taslim’s work in browser machine learning, crowdfunding and responsive web development.",
+    "Explore MD Taslim’s work in document search, browser machine learning and responsive web development.",
   verification: { google: "HoSogLRKyeKm49rn6z6HAumT6zhV4euFd0yxOm6ZruU" },
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },

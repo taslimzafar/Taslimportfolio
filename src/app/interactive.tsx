@@ -136,7 +136,7 @@ export function Guide() {
         <div id="suggest">
           {[
             "AI work",
-            "Payments",
+            "Enterprise AI",
             "Skills",
             "Availability",
             "Another project",
