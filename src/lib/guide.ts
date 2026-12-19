@@ -1,3 +1,4 @@
+import { weights } from "./search-index.ts";
 import { projects } from "./portfolio.ts";
 const profile = {
   background:
@@ -32,27 +33,15 @@ function terms(s: string) {
       .map((t) => t.replace(/s$/, "")),
   );
 }
-const aliases = [
-  "farming farmer plant leaf photo image detection classification offline agriculture multilingual weather model",
-  "nextjs fullstack security teams workspace authentication semantic hybrid embeddings sources evidence passage chat approvals tools",
-  "cooking ingredient dish recipe filtering navigation data integration",
-  "motion scrolling scroll animation seafood mobile menu branding layout",
-];
-const index = projects.map(([name, tags, , , , stack], i) =>
-  terms([name, tags, stack, aliases[i]].join(" ")),
-);
-// Inverse document frequency favors distinctive terms over shared technologies.
+// Python precomputes inverse document frequencies. Match only known words.
 function rank(q: string) {
   const query = terms(q);
-  return index
-    .map((doc, i) => {
-      let score = 0;
+  return projects
+    .map(([name, , , , , , repo], i) => {
+      const doc = weights[repo];
+      let score = q.includes(normalize(name)) ? 8 : 0;
       for (const term of query)
-        if (doc.has(term))
-          score += Math.log(
-            1 + index.length / index.filter((d) => d.has(term)).length,
-          );
-      if (q.includes(normalize(projects[i][0]))) score += 8;
+        if (Object.hasOwn(doc, term)) score += doc[term];
       return { i, score };
     })
     .sort((a, b) => b.score - a.score);
@@ -100,7 +89,24 @@ export function reply(input: string, previous?: string): Answer {
   )
     return { text: profile.background, target: "about" };
   if (/^(ai work|ai projects|artificial intelligence projects)$/.test(q))
-    return {text: "Enterprise AI Assistant finds answers in team documents and cites the sources. AgriFarm checks leaf photos for signs of disease in the browser.",target:"project1"};
+    return {
+      text: "Enterprise AI Assistant finds answers in team documents and cites the sources. AgriFarm checks leaf photos for signs of disease in the browser.",
+      target: "project1",
+    };
+  if (
+    /how (do you|does this|does the guide) work|this portfolio|how were you built/.test(
+      q,
+    )
+  )
+    return {
+      text: "Taslim wrote a Python script that weighs the words in each project. I use those weights in your browser to find matching work. No chat messages leave your device.",
+      target: "about",
+    };
+  if (/python/.test(q) && !/agrifarm|enterprise|compare/.test(q))
+    return {
+      text: "Taslim uses Python for AgriFarm’s Flask prediction service and the FastAPI backend in Enterprise AI Assistant. Here, a Python script builds the guide’s search index before deployment.",
+      target: "project1",
+    };
   const matches = rank(q);
   const last = previous?.startsWith("project") ? Number(previous.slice(7)) : -1;
   const tech = /stack|technolog|tools|framework|languages|built with/.test(q);

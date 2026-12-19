@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { projects } from "@/lib/portfolio";
-import { Guide, Portrait } from "./interactive";
+import { Guide, ProjectFilters } from "./interactive";
+import { Sketch } from "./sketch";
 import activity from "@/lib/activity.json";
 function Activity() {
   const count = activity.reduce((n, day) => n + Number(day[1]), 0);
@@ -23,14 +24,12 @@ function Activity() {
             x={Math.floor(i / 7) * 12}
             y={(i % 7) * 12}
             fill={
-              ["#e6e4d9", "#f5b49c", "#e57c59", "#c93416", "#82260d"][
+              ["#202a33", "#245065", "#23867c", "#38c89c", "#76fcd2"][
                 Math.min(4, Number(n))
               ]
             }
           >
-            <title>
-              {String(date) + " · " + n + " contributions"}
-            </title>
+            <title>{String(date) + " · " + n + " contributions"}</title>
           </rect>
         ))}
       </svg>
@@ -74,6 +73,9 @@ export default function Home() {
               d="M0 31 8 3h7l3 13L28 3h21l-2 7h-7l-6 21h-8l6-21-16 20-4-13-4 14Z"
             />
           </svg>
+          <span>
+            taslim<span className="accent">.dev</span>
+          </span>
         </a>
         <nav>
           <a href="#work">Work</a>
@@ -84,54 +86,83 @@ export default function Home() {
           className="resume"
           href="https://drive.google.com/uc?export=download&amp;id=1DQ8i00qHOc0eTo3d591cN4ioKoJkVEQU"
         >
-          Résumé ↓
+          Résumé <span>↗</span>
         </a>
       </header>
       <main id="top" tabIndex={-1}>
         <section className="hero">
           <div className="copy">
-            <small>
-              <i></i> Full-stack developer
-            </small>
+            <div className="byline">
+              <Image
+                src="/portrait.webp"
+                alt="MD Taslim"
+                width={52}
+                height={52}
+                className="portrait"
+                preload
+              />
+              <span>Hi, I’m</span>
+            </div>
             <h1>
-              MD Taslim<span>.</span>
+              MD Taslim<span className="accent">.</span>
             </h1>
+            <div className="role">Software Developer</div>
             <p>
-              I build AI tools that help teams trace answers back to their documents and growers spot crop disease from a leaf photo.
+              I build full-stack applications and AI tools that help teams find
+              answers in documents and growers identify crop diseases.
             </p>
             <div className="actions">
               <Guide />
-              <a href="#work">Explore work ↓</a>
+              <a href="#work">
+                View projects <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
-          <Portrait />
+          <Sketch />
         </section>
         <section id="work">
-          <small>01 / Portfolio</small>
-          <h2>Selected work</h2>
+          <div className="section-title">
+            <div>
+              <small>01 / Projects</small>
+              <h2>
+                Selected work<span className="accent">.</span>
+              </h2>
+            </div>
+            <ProjectFilters />
+          </div>
           <div id="cards">
             {projects.map(
               (
                 [name, , problem, solution, result, stack, repo, img, demo],
                 i,
               ) => (
-                <details key={repo} id={"project" + i}>
+                <details
+                  data-type={i < 2 ? "ai" : "frontend"}
+                  key={repo}
+                  id={"project" + i}
+                >
                   <summary>
                     {img ? (
                       <Image src={"/" + img} width={860} height={465} alt="" />
                     ) : (
                       <Leaf />
                     )}
-                    {name}
+                    <span className="card-title">
+                      {name}
+                      <span aria-hidden="true">+</span>
+                    </span>
+                    <span className="stack">{stack}</span>
                   </summary>
                   <p>
-                    <strong>Problem</strong> {problem}
+                    <strong>Challenge</strong> {problem}
                   </p>
-                  <p>{solution}</p>
+                  <p>
+                    <strong>Approach</strong> {solution}
+                  </p>
                   <p>
                     <strong>Result</strong> {result}
                   </p>
-                  <p>{stack}</p>
+
                   <a href={"https://github.com/taslimzafar/" + repo}>
                     Source ↗
                   </a>
@@ -149,6 +180,13 @@ export default function Home() {
           <small>02 / Background</small>
           <h2>About me</h2>
           <div className="bio">
+            <Image
+              className="profile"
+              src="/portrait.webp"
+              width={440}
+              height={500}
+              alt="Portrait of MD Taslim"
+            />
             <div>
               <h3>Computer science, 2023–27</h3>
               <p>
@@ -167,7 +205,8 @@ export default function Home() {
               <h3>My toolkit</h3>
               <p>
                 React, Next.js, JavaScript, HTML and CSS for interfaces.
-                Express, MongoDB and SQL for data and APIs. Python, FastAPI, LangGraph, Flask and TensorFlow.js for applied AI.
+                Express, MongoDB and SQL for data and APIs. Python, FastAPI,
+                LangGraph, Flask and TensorFlow.js for applied AI.
               </p>
               <p>I also work with C, C++, Git, GitHub, VS Code and Canva.</p>
               <a href="https://github.com/taslimzafar">GitHub activity ↗</a>
@@ -180,7 +219,7 @@ export default function Home() {
         <footer id="contact">
           <small>03 / Contact</small>
           <h2>
-            Let’s talk<span>.</span>
+            Let’s talk<span className="accent">.</span>
           </h2>
           <a href="mailto:mdtaslimtk786@gmail.com">mdtaslimtk786@gmail.com ↗</a>
           <p>
@@ -193,6 +232,9 @@ export default function Home() {
               View résumé ↗
             </a>
           </p>
+          <a className="back" href="#top">
+            Back to top ↑
+          </a>
         </footer>
       </main>
     </>

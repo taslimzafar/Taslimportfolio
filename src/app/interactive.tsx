@@ -4,51 +4,25 @@ import Image from "next/image";
 import { reply } from "@/lib/guide";
 import { projects } from "@/lib/portfolio";
 
-export function Portrait() {
+export function ProjectFilters() {
+  const [active, setActive] = useState("All");
+  useEffect(() => {
+    const reset = () => setActive("All");
+    window.addEventListener("show-project", reset);
+    return () => window.removeEventListener("show-project", reset);
+  }, []);
   return (
-    <figure
-      onPointerMove={(e) => {
-        if (
-          e.pointerType !== "mouse" ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.transform =
-          "perspective(1100px) rotateY(" +
-          ((e.clientX - r.left) / r.width - 0.5) * 12 +
-          "deg) rotateX(" +
-          (0.5 - (e.clientY - r.top) / r.height) * 10 +
-          "deg)";
-      }}
-      onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-    >
-      <Image
-        className="portrait"
-        src="/portrait.webp"
-        width={1100}
-        height={1100}
-        sizes="(max-width:760px) 80vw, 40vw"
-        preload
-        alt="MD Taslim"
-      />
-      <svg className="seal" viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" />
-        </defs>
-        <circle cx="60" cy="60" r="60" fill="#cf3617" />
-        <text fill="white" fontFamily="monospace" fontSize="11">
-          <textPath href="#ring" textLength="274">
-            FULL-STACK DEVELOPER · APPLIED AI ·{" "}
-          </textPath>
-        </text>
-        <path
-          stroke="white"
-          strokeWidth="6"
-          d="M60 32v56M32 60h56M40 40l40 40M40 80l40-40"
-        />
-      </svg>
-    </figure>
+    <div className="filters" aria-label="Filter projects" role="group">
+      {["All", "Applied AI", "Frontend"].map((label) => (
+        <button
+          key={label}
+          aria-pressed={label === active}
+          onClick={() => setActive(label)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   );
 }
 type Message = {
@@ -65,6 +39,17 @@ export function Guide() {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
     if (dialog.current?.open) input.current?.focus();
   }, [history]);
+  useEffect(() => {
+    const open = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        dialog.current?.showModal();
+        input.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", open);
+    return () => window.removeEventListener("keydown", open);
+  }, []);
   function ask(q: string) {
     if (!q.trim()) return;
     const answer = reply(q, history.at(-1)?.target);
@@ -79,16 +64,31 @@ export function Guide() {
     <>
       <button
         id="talk"
+        aria-keyshortcuts="Control+k Meta+k"
+        title="Open guide (Ctrl or ⌘ + K)"
         onClick={() => {
           dialog.current?.showModal();
           input.current?.focus();
         }}
       >
-        <b>✳</b> Talk to My AI
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4" />
+        </svg>{" "}
+        Talk to My AI
       </button>
       <dialog ref={dialog} aria-labelledby="guide">
         <div className="bar">
-          <strong id="guide">✳　Taslim’s AI guide</strong>
+          <Image src="/portrait.webp" width={36} height={36} alt="" />
+          <strong id="guide">Taslim’s AI guide</strong>
           <button className="clear" onClick={() => setHistory([])}>
             Clear
           </button>
@@ -113,11 +113,14 @@ export function Guide() {
                   href={"#" + target}
                   onClick={() => {
                     dialog.current?.close();
+                    window.dispatchEvent(new Event("show-project"));
                     const el = document.getElementById(target);
                     if (el instanceof HTMLDetailsElement) el.open = true;
-                    el?.scrollIntoView();
-                    el?.querySelector<HTMLElement>("summary,a")?.focus({
-                      preventScroll: true,
+                    requestAnimationFrame(() => {
+                      el?.scrollIntoView();
+                      el?.querySelector<HTMLElement>("summary,a")?.focus({
+                        preventScroll: true,
+                      });
                     });
                   }}
                 >
@@ -140,6 +143,7 @@ export function Guide() {
             "Skills",
             "Availability",
             "Another project",
+            "How do you work?",
           ].map((t) => (
             <button key={t} onClick={() => ask(t)}>
               {t}

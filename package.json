@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "serve out -l 3000",
     "lint": "eslint src",
-    "test": "node --experimental-strip-types --test tests/guide.test.mjs"
+    "test": "node --experimental-strip-types --test tests/guide.test.mjs",
+    "index": "python scripts/index_guide.py"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

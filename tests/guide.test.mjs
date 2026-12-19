@@ -28,4 +28,9 @@ test("compare", () => {
   assert.match(r.text, /Enterprise AI Assistant/);
   assert.match(r.text, /AgriFarm/);
 });
-test("stack stays with selected project",()=>assert.match(reply("What is its stack?","project0").text,/TensorFlow/));
+test("stack stays with selected project", () =>
+  assert.match(reply("What is its stack?", "project0").text, /TensorFlow/));
+test("Python and guide implementation", () => {
+  assert.match(reply("Where do you use Python?").text, /FastAPI/);
+  assert.match(reply("How do you work?").text, /Python/);
+});
