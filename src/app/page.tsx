@@ -84,7 +84,8 @@ export default function Home() {
         </nav>
         <a
           className="resume"
-          href="https://drive.google.com/uc?export=download&amp;id=1DQ8i00qHOc0eTo3d591cN4ioKoJkVEQU"
+          href="/MD-Taslim-Resume.pdf"
+          download="MD-Taslim-Resume.pdf"
         >
           Résumé <span>↗</span>
         </a>
@@ -191,13 +192,13 @@ export default function Home() {
               <h3>Computer science, 2023–27</h3>
               <p>
                 I’m studying for a B.Tech at ABES Engineering College in
-                Ghaziabad. At Enigma Programming Club, I’ve helped organize
-                coding contests and worked through algorithms with peers. I also
+                Ghaziabad. From 2023 to 2025, I helped Enigma Programming Club organize
+                coding contests and practiced algorithms with peers. I also
                 participated in NexHack.
               </p>
               <h3>Beyond the classroom</h3>
               <p>
-                60+ LeetCode problems · 200+ CodeChef problems · 100 Days of
+                70+ LeetCode problems · 200+ CodeChef problems · 100 Days of
                 Code badge · 1★ on CodeChef and HackerRank
               </p>
             </div>
@@ -205,10 +206,12 @@ export default function Home() {
               <h3>My toolkit</h3>
               <p>
                 React, Next.js, JavaScript, HTML and CSS for interfaces.
-                Express, MongoDB and SQL for data and APIs. Python, FastAPI,
-                LangGraph, Flask and TensorFlow.js for applied AI.
+                Python, FastAPI, Flask and Express for APIs. I use PostgreSQL,
+                pgvector and MongoDB for data, and LangGraph and TensorFlow.js
+                for AI applications.
               </p>
-              <p>I also work with C, C++, Git, GitHub, VS Code and Canva.</p>
+              <p>I also work with SQL, C, C++, Firebase, Git, GitHub, Docker,
+                Alembic, Vercel, VS Code and Canva.</p>
               <a href="https://github.com/taslimzafar">GitHub activity ↗</a>
               <div className="graph">
                 <Activity />
@@ -228,7 +231,7 @@ export default function Home() {
               LinkedIn ↗
             </a>
             　
-            <a href="https://drive.google.com/file/d/1DQ8i00qHOc0eTo3d591cN4ioKoJkVEQU/view?usp=sharing">
+            <a href="/MD-Taslim-Resume.pdf">
               View résumé ↗
             </a>
           </p>

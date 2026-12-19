@@ -34,3 +34,8 @@ test("Python and guide implementation", () => {
   assert.match(reply("Where do you use Python?").text, /FastAPI/);
   assert.match(reply("How do you work?").text, /Python/);
 });
+test("résumé facts", () => {
+  assert.match(reply("LeetCode achievements").text, /70\+/);
+  assert.match(reply("Skills").text, /Docker/);
+  assert.equal(reply("How did he use HNSW?").target, "project1");
+});

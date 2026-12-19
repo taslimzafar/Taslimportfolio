@@ -2,11 +2,11 @@ import { weights } from "./search-index.ts";
 import { projects } from "./portfolio.ts";
 const profile = {
   background:
-    "MD Taslim is a full-stack developer studying B.Tech Computer Science at ABES Engineering College, Ghaziabad (2023–27). He helped organize coding contests at Enigma Programming Club and participated in NexHack.",
+    "MD Taslim is a full-stack developer studying B.Tech Computer Science at ABES Engineering College, Ghaziabad (2023–27). He helped organize coding contests at Enigma Programming Club (2023–25) and participated in NexHack.",
   skills:
-    "React, Next.js, JavaScript, HTML, CSS, Express, MongoDB, SQL, Python, Flask, FastAPI, LangGraph, PostgreSQL, pgvector, TensorFlow.js, C, C++, Git, GitHub, VS Code and Canva.",
+    "React, Next.js, JavaScript, HTML, CSS, Express, MongoDB, SQL, Python, Flask, FastAPI, LangGraph, PostgreSQL, pgvector, Firebase, TensorFlow.js, RAG, vector embeddings, Docker, Alembic, Vercel, C, C++, Git, GitHub, VS Code and Canva.",
   achievements:
-    "60+ LeetCode and 200+ CodeChef problems solved. CodeChef 100 Days of Code badge. 1 star on CodeChef and HackerRank.",
+    "70+ LeetCode and 200+ CodeChef problems solved. CodeChef 100 Days of Code badge. 1 star on CodeChef and HackerRank.",
   contact:
     "Current availability is unconfirmed. Email mdtaslimtk786@gmail.com to ask about a role or collaboration.",
 };
@@ -79,7 +79,7 @@ export function reply(input: string, previous?: string): Answer {
     };
   if (/coursework|subjects/.test(q))
     return {
-      text: "His coursework includes algorithms, computer architecture, operating systems, database management, AI, UI/UX and computer networks.",
+      text: "His coursework includes data structures and algorithms, computer architecture, object-oriented programming, operating systems, database management and computer networks.",
       target: "about",
     };
   if (
@@ -105,6 +105,11 @@ export function reply(input: string, previous?: string): Answer {
   if (/python/.test(q) && !/agrifarm|enterprise|compare/.test(q))
     return {
       text: "Taslim uses Python for AgriFarm’s Flask prediction service and the FastAPI backend in Enterprise AI Assistant. Here, a Python script builds the guide’s search index before deployment.",
+      target: "project1",
+    };
+  if (/hnsw|reciprocal rank|hybrid search|rbac|tenant|vector embedding/.test(q))
+    return {
+      text: "Enterprise AI Assistant combines keyword and vector search using PostgreSQL, pgvector, HNSW indexing and reciprocal rank fusion. Role-based permissions keep each organization’s documents separate.",
       target: "project1",
     };
   const matches = rank(q);
